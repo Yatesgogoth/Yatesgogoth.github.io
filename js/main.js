@@ -26,6 +26,8 @@
   };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 告诉 CSS「脚本在运行」：只有这时淡入元素才先隐藏（脚本出错时内容照常显示）
+  document.documentElement.classList.add('js');
   // 网站截图工具 / 搜索引擎爬虫：不播开场动画，直接显示最终画面（否则截图会截到轮播词重叠的中间帧）
   const IS_BOT = !!navigator.webdriver || /bot|crawl|spider|headless|lighthouse|screenshot|preview/i.test(navigator.userAgent);
   const params = new URLSearchParams(location.search);
@@ -1160,8 +1162,7 @@
       if (k === cur && !force) return;
       cur = k;
       const st = steps[k];
-      slider.style.width = st.offsetWidth + 'px'; slider.style.height = st.offsetHeight + 'px';
-      slider.style.transform = `translate(${st.offsetLeft}px, ${st.offsetTop}px)`;
+      slider.style.transform = `translate(${st.offsetLeft}px, ${st.offsetTop}px) scale(${st.offsetWidth}, ${st.offsetHeight})`;   // 1px 方块放大成当前格子大小
       steps.forEach((x, j) => { x.classList.toggle('on', j === k); x.classList.toggle('done', j < k); });
     };
     const at = (p) => Math.min(steps.length - 1, Math.floor(p * steps.length));
